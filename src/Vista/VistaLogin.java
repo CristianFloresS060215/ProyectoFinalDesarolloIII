@@ -29,18 +29,25 @@ public class VistaLogin extends JFrame{
         VistaLogin VL = new VistaLogin();
     }
 
+    public void mostrarMensaje(String mensaje, String titulo, int tipo) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+    }
+
     //Getters
     public String getUsuario(){return TxtUsuario.getText();}
     public String getContrasena(){return TxtContrasena.getText();}
+    public String getROL(){return CBXRol.getSelectedItem().toString();}
 
     //Setter
     public void BtnLoginAddActionListener(ActionListener comando){BtnLoginAddActionListener(comando);}
+    public void setCBXRol(String ROL){CBXRol.addItem(ROL);}
 
     //Cleaners
-    public void CleanUsuario(){TxtUsuario.setText("");}
-    public void CleanContrasena(){TxtContrasena.setText("");}
+    public void cleanUsuario(){TxtUsuario.setText("");}
+    public void cleanContrasena(){TxtContrasena.setText("");}
+    public void cleanROL(){CBXRol.setSelectedIndex(0);}
 
     //Focus
-    public void FocusUsuario(){TxtUsuario.requestFocus();}
-    public void FocusContrasena(){TxtContrasena.requestFocus();}
+    public void focusUsuario(){TxtUsuario.requestFocus();}
+    public void focusContrasena(){TxtContrasena.requestFocus();}
 }
