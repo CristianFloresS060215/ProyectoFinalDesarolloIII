@@ -2,6 +2,7 @@ package Vista;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class VistaLogin extends JFrame{
     private JLabel LBLoginMain;
@@ -27,4 +28,19 @@ public class VistaLogin extends JFrame{
     static void main() {
         VistaLogin VL = new VistaLogin();
     }
+
+    //Getters
+    public String getUsuario(){return TxtUsuario.getText();}
+    public String getContrasena(){return TxtContrasena.getText();}
+
+    //Setter
+    public void BtnLoginAddActionListener(ActionListener comando){BtnLoginAddActionListener(comando);}
+
+    //Cleaners
+    public void CleanUsuario(){TxtUsuario.setText("");}
+    public void CleanContrasena(){TxtContrasena.setText("");}
+
+    //Focus
+    public void FocusUsuario(){TxtUsuario.requestFocus();}
+    public void FocusContrasena(){TxtContrasena.requestFocus();}
 }
