@@ -1,0 +1,29 @@
+package Vista;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+
+public class VistaVerVentas extends JFrame{
+    private JButton BtnRegresar;
+    private JTable table1;
+    private JLabel LBMain;
+    private JPanel frameVerVentas;
+
+    public VistaVerVentas() {
+        super("Admisiones Hospitalarias — VistaMain (Swing + PostgreSQL)");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(1060, 720);
+        setMinimumSize(new Dimension(940, 620));
+        setLocationRelativeTo(null);
+        setContentPane(frameVerVentas);
+        setVisible(true);
+    }
+
+    static void main() {
+        VistaVerVentas VL = new VistaVerVentas();
+    }
+
+    //AddListener
+    public void addRegresarListener(ActionListener comando){BtnRegresar.addActionListener(comando);}
+}
