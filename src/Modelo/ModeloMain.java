@@ -207,4 +207,12 @@ public class ModeloMain {
         }
         return filas;
     }
+
+    //R - Ver (Roles)
+    public List<String> obtenerRoles() {
+        List<String> roles = new ArrayList<>();
+        roles.add("ADMIN");
+        roles.add("VENDEDOR");
+        return roles;
+    }
 }
