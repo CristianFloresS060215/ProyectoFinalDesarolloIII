@@ -1,5 +1,6 @@
 -- CUIDADOOOOO
 --Se tiene que correr uno por uno
+-- Puede llegar a fallar los demas (los que siempre sirven son Usuarios y Categorias)
 
 -- Creación de Usuarios
 INSERT INTO usuario (nombre, nombre_usuario, contrasena, rol, activo)

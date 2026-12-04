@@ -1,6 +1,7 @@
 package Vista;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -13,7 +14,6 @@ public class VistaUsuarios extends JFrame{
     private JTextField TxtConfirmar;
     private JComboBox CBXROL;
     private JButton BtnGuardar;
-    private JButton BtnActualizar;
     private JLabel LBNombre;
     private JLabel LBUsuario;
     private JLabel LBContasena;
@@ -21,6 +21,8 @@ public class VistaUsuarios extends JFrame{
     private JLabel LBROL;
     private JPanel frameUsuarios;
     private JButton BtnRegresar;
+    private JCheckBox CBActivo;
+    private JScrollPane TablaUsuarios;
 
     public VistaUsuarios() {
         super("Admisiones Hospitalarias — VistaMain (Swing + PostgreSQL)");
@@ -66,5 +68,7 @@ public class VistaUsuarios extends JFrame{
     //Action Listener
     public void addRegresarListener(ActionListener comando) {BtnRegresar.addActionListener(comando);}
     public void addGuardarListener(ActionListener comando) {BtnGuardar.addActionListener(comando);}
-    public void addActualizarListener(ActionListener comando) {BtnActualizar.addActionListener(comando);}
+
+    //Tabla
+    public void setModeloTabla(DefaultTableModel modelo){}
 }

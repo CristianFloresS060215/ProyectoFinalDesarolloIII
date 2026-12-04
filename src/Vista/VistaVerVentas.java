@@ -1,6 +1,7 @@
 package Vista;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -26,4 +27,7 @@ public class VistaVerVentas extends JFrame{
 
     //AddListener
     public void addRegresarListener(ActionListener comando){BtnRegresar.addActionListener(comando);}
+
+    //Tabla
+    public void setModeloTabla(DefaultTableModel modelo){}
 }
