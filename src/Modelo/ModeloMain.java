@@ -171,21 +171,35 @@ public class ModeloMain {
     }
 
     // U - Actualizar Inventario
-    public static void insertarMovimientoInventario(Connection conn, int idProducto, String tipo, int cantidad, Integer idDetalleVenta, Integer idDetalleCompra) throws SQLException {
-        CallableStatement cs = conn.prepareCall("{call sp_insert_movimiento_inventario(?, ?, ?, ?, ?)}");
+    public static void insertarMovimientoInventario(
+            Connection conn,
+            int idProducto,
+            String tipo,
+            int cantidad,
+            Integer idDetalleVenta,
+            Integer idDetalleCompra) throws SQLException {
 
-        cs.setInt(1, idProducto);
-        cs.setString(2, tipo);
-        cs.setInt(3, cantidad);
+        String sql = "{call sp_insert_movimiento_inventario(?, ?, ?, ?, ?)}";
 
-        if (idDetalleVenta == null) {
-            cs.setInt(5, idDetalleCompra);
-        } else {
-            cs.setInt(4, idDetalleVenta);
+        try (CallableStatement cs = conn.prepareCall(sql)) {
+            cs.setInt(1, idProducto);
+            cs.setString(2, tipo);
+            cs.setInt(3, cantidad);
+
+            if (idDetalleVenta == null) {
+                cs.setNull(4, Types.INTEGER);
+            } else {
+                cs.setInt(4, idDetalleVenta);
+            }
+
+            if (idDetalleCompra == null) {
+                cs.setNull(5, Types.INTEGER);
+            } else {
+                cs.setInt(5, idDetalleCompra);
+            }
+
+            cs.execute();
         }
-
-        cs.execute();
-        cs.close();
     }
 
     //R - Ver (Categorias)
