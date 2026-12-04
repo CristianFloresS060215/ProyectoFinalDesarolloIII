@@ -1,3 +1,4 @@
+-- C Agregar (usuario)
 CREATE OR REPLACE PROCEDURE sp_insert_usuario(
     p_nombre VARCHAR(100),
     p_nombre_usuario VARCHAR(50),
@@ -13,6 +14,42 @@ BEGIN
 END;
 $$;
 
+-- R Leer (usuario)
+CREATE OR REPLACE PROCEDURE sp_listar_usuarios(
+    INOUT p_cursor REFCURSOR
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+OPEN p_cursor FOR
+SELECT *
+FROM usuario
+ORDER BY id_usuario;
+END;
+$$;
+
+
+-- UD Actualizar y Eliminar (Usuario) (No se eliminan los usuarios, solo se cambia su estatus a inactivo)
+CREATE OR REPLACE PROCEDURE sp_actualizar_usuario(
+    p_id_usuario INT,
+    p_nombre VARCHAR(100),
+    p_nombre_usuario VARCHAR(50),
+    p_contrasena VARCHAR(255),
+    p_rol VARCHAR(20),
+    p_activo BOOLEAN
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+UPDATE usuario
+SET nombre = p_nombre,
+    nombre_usuario = p_nombre_usuario,
+    contrasena = p_contrasena,
+    rol = p_rol,
+    activo = p_activo
+WHERE id_usuario = p_id_usuario;
+END;
+$$;
 
 CREATE OR REPLACE PROCEDURE sp_insert_categoria(
     p_nombre VARCHAR(100)

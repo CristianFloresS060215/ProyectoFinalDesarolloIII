@@ -3,8 +3,6 @@ package Modelo;
 import java.sql.Connection;
 import java.sql.CallableStatement;
 import java.sql.SQLException;
-import java.sql.Types;
-import java.math.BigDecimal;
 
 public class ModeloMain {
 
