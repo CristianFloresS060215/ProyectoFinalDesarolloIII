@@ -27,6 +27,10 @@ public class VistaAdministrador extends JFrame{
         VistaAdministrador VL = new VistaAdministrador();
     }
 
+    public void mostrarMensaje(String mensaje, String titulo, int tipo) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+    }
+
     //Listeners
     public void addLogOutListener(ActionListener comando) {BtnLogOut.addActionListener(comando);}
     public void addUsuariosListener(ActionListener comando) {BtnUsuarios.addActionListener(comando);}

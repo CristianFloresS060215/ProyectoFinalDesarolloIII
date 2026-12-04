@@ -38,6 +38,10 @@ public class VistaUsuarios extends JFrame{
         VistaUsuarios VL = new VistaUsuarios();
     }
 
+    public void mostrarMensaje(String mensaje, String titulo, int tipo) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+    }
+
     //Getters
     public String getTxtNombre(){return TxtNombre.getText();}
     public String getTxtUsuario(){return TxtUsuario.getText();}

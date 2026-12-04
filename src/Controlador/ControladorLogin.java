@@ -14,53 +14,57 @@ public class ControladorLogin {
 
     public ControladorLogin(VistaLogin vista) {
         this.vista = vista;
-
         this.vista.addLoginListener(e -> iniciarSesion());
     }
 
     private void iniciarSesion() {
+
         String usuario = vista.getUsuario();
         String contrasena = vista.getContrasena();
 
-        if (usuario == null || usuario.trim().isEmpty()
-                || contrasena == null || contrasena.isEmpty()) {
-
-            vista.mostrarMensaje("Ingrese usuario y contraseña");
+        if (usuario.trim().isEmpty() || contrasena.isEmpty()) {
+            vista.mostrarMensaje("Ingrese usuario y contraseña", "Error", 0);
             return;
         }
 
         try {
-            if (ModeloLogin.validarUsuario(usuario, contrasena)) {
+            if (!ModeloLogin.validarUsuario(usuario, contrasena)) {
+                vista.mostrarMensaje("Usuario o contraseña incorrectos", "Error", 0);
+                vista.cleanUsuario();
+                vista.cleanContrasena();
+                vista.focusUsuario();
+                return;
+            }
 
-                String rol = ModeloLogin.obtenerRolUsuario(usuario);
+            String rol = ModeloLogin.obtenerRolUsuario(usuario);
 
-                if ("ADMIN".equals(rol)) {
-                    VistaAdministrador vistaAdmin = new VistaAdministrador();
-                    new ControladorAdministrador(vistaAdmin);
-                    vistaAdmin.setVisible(true);
+            if ("ADMIN".equals(rol)) {
 
-                } else if ("VENDEDOR".equals(rol)) {
-                    VistaVentas vistaVentas = new VistaVentas();
-                    new ControladorVentas(vistaVentas);
-                    vistaVentas.setVisible(true);
+                VistaAdministrador admin = new VistaAdministrador();
+                new ControladorAdministrador(admin);
+                admin.setVisible(true);
 
-                } else {
-                    vista.mostrarMensaje("El usuario no tiene un rol válido");
-                    return;
-                }
+            } else if ("VENDEDOR".equals(rol)) {
 
-                vista.dispose();
+                VistaVentas ventas = new VistaVentas();
+
+                // El controlador de ventas debe recibir también
+                // el ID del usuario que inició sesión.
+                // Se conectará cuando terminemos el flujo de ventas.
+
+                ventas.setVisible(true);
 
             } else {
-                vista.mostrarMensaje("Usuario o contraseña incorrectos");
-                vista.limpiarCampos();
-                vista.enfocarUsuario();
+                vista.mostrarMensaje("El rol del usuario no es válido", "Error", 0);
+                return;
             }
+
+            vista.dispose();
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(
                     vista,
-                    "Error al iniciar sesión: " + e.getMessage(),
+                    "Error al iniciar sesión:\n" + e.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );

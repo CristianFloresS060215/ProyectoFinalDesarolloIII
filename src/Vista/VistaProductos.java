@@ -40,6 +40,10 @@ public class VistaProductos extends JFrame{
         VistaProductos VL = new VistaProductos();
     }
 
+    public void mostrarMensaje(String mensaje, String titulo, int tipo) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+    }
+
     //Getters
     public String getNombre(){return TxtNombre.getText();}
     public String getPrecioVenta(){return TxTPrecioVenta.getText();}

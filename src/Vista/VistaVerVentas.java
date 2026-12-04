@@ -25,6 +25,10 @@ public class VistaVerVentas extends JFrame{
         VistaVerVentas VL = new VistaVerVentas();
     }
 
+    public void mostrarMensaje(String mensaje, String titulo, int tipo) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+    }
+
     //AddListener
     public void addRegresarListener(ActionListener comando){BtnRegresar.addActionListener(comando);}
 
