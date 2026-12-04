@@ -2,6 +2,7 @@ package Vista;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class VistaAdministrador extends JFrame{
     private JLabel LBMain;
@@ -25,4 +26,11 @@ public class VistaAdministrador extends JFrame{
     static void main() {
         VistaAdministrador VL = new VistaAdministrador();
     }
+
+    //Listeners
+    public void addLogOutListener(ActionListener comando) {BtnLogOut.addActionListener(comando);}
+    public void addUsuariosListener(ActionListener comando) {BtnUsuarios.addActionListener(comando);}
+    public void addProductoListener(ActionListener comando) {BtnProductos.addActionListener(comando);}
+    public void addCategoriasListener(ActionListener comando) {BtnCategorias.addActionListener(comando);}
+    public void addVentasListener(ActionListener comando) {BtnVentas.addActionListener(comando);}
 }
