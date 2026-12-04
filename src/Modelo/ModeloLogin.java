@@ -21,6 +21,25 @@ public class ModeloLogin {
         }
     }
 
+    public static String obtenerRolUsuario(String usuario) throws SQLException {
+        String sql = "SELECT rol FROM usuario " +
+                "WHERE nombre_usuario = ? AND activo = TRUE";
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, usuario);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("rol");
+                }
+            }
+        }
+
+        return null;
+    }
+
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL, DB_user, DB_password);
     }
