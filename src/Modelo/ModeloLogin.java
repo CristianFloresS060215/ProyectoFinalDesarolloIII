@@ -7,14 +7,17 @@ public class ModeloLogin {
     private static String DB_user;
     private static String DB_password;
 
-    public static Boolean ValidarConnection(String user, String password) throws SQLException {
-        try {
-            DriverManager.getConnection(DB_URL, user, password);
-            DB_user = user;
-            DB_password = password;
-            return true;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+    public static boolean validarUsuario(String usuario, String contrasena) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM usuario " + "WHERE nombre_usuario = ? AND contrasena = ? AND activo = TRUE";
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, usuario);
+            ps.setString(2, contrasena);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
         }
     }
 
