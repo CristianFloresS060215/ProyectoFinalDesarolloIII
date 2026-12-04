@@ -52,4 +52,12 @@ public class ModeloMain {
         }
     }
 
+    // C - Crear (Categoria)
+    public static void insertarCategoria(Connection conexion, String nombre) throws SQLException {
+        CallableStatement cs = conexion.prepareCall("{call sp_insert_categoria(?)}");
+
+        cs.setString(1, nombre);
+        cs.execute();
+        cs.close();
+    }
 }
