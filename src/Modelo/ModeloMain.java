@@ -76,4 +76,27 @@ public class ModeloMain {
         cs.execute();
         cs.close();
     }
+
+    // U - Actualizar (Producto) | C de Agregar (Compra)
+    public static void insertarCompra(Connection conn, BigDecimal total, int idUsuario) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_compra(?, ?)}");
+
+        cs.setBigDecimal(1, total);
+        cs.setInt(2, idUsuario);
+        cs.execute();
+
+        cs.close();
+    }
+
+    // Detalle de la compra
+    public static void insertarDetalleCompra(Connection conn, int idCompra, int idProducto, int cantidad, BigDecimal costoUnitario) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_detalle_compra(?, ?, ?, ?)}");
+
+        cs.setInt(1, idCompra);
+        cs.setInt(2, idProducto);
+        cs.setInt(3, cantidad);
+        cs.setBigDecimal(4, costoUnitario);
+        cs.execute();
+        cs.close();
+    }
 }
