@@ -110,6 +110,32 @@ public class ModeloMain {
         cs.close();
     }
 
+    //R - Ver (Productos)
+    public List<Object[]> obtenerTodosLosProductos() throws SQLException {
+        List<Object[]> filas = new ArrayList<>();
+
+        String sql = "SELECT id_producto, nombre, precio_venta, costo, " + "existencia, limite_inferior, activo, id_categoria " + "FROM producto ORDER BY id_producto";
+
+        try (Connection conn = ModeloLogin.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                filas.add(new Object[]{
+                        rs.getInt("id_producto"),
+                        rs.getString("nombre"),
+                        rs.getBigDecimal("precio_venta"),
+                        rs.getBigDecimal("costo"),
+                        rs.getInt("existencia"),
+                        rs.getInt("limite_inferior"),
+                        rs.getBoolean("activo"),
+                        rs.getInt("id_categoria")
+                });
+            }
+        }
+        return filas;
+    }
+
     //Detalle Venta
     public static void insertarDetalleVenta(Connection conn, int idVenta, int idProducto, int cantidad, BigDecimal precioUnitario) throws SQLException {
         CallableStatement cs = conn.prepareCall("{call sp_insert_detalle_venta(?, ?, ?, ?)}");
