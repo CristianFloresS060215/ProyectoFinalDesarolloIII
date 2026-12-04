@@ -215,4 +215,47 @@ public class ModeloMain {
         roles.add("VENDEDOR");
         return roles;
     }
+
+    //Busqueda Ids
+    private List<Integer> obtenerIds(String sql) throws SQLException {
+        List<Integer> ids = new ArrayList<>();
+
+        try (Connection conn = ModeloLogin.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                ids.add(rs.getInt(1));
+            }
+        }
+        return ids;
+    }
+
+    public List<Integer> obtenerIdsUsuarios() throws SQLException {
+        return obtenerIds("SELECT id_usuario FROM usuario ORDER BY id_usuario");
+    }
+
+    public List<Integer> obtenerIdsCompras() throws SQLException {
+        return obtenerIds("SELECT id_compra FROM compra ORDER BY id_compra");
+    }
+
+    public List<Integer> obtenerIdsVentas() throws SQLException {
+        return obtenerIds("SELECT id_venta FROM venta ORDER BY id_venta");
+    }
+
+    public List<Integer> obtenerIdsProductos() throws SQLException {
+        return obtenerIds("SELECT id_producto FROM producto ORDER BY id_producto");
+    }
+
+    public List<Integer> obtenerIdsCategorias() throws SQLException {
+        return obtenerIds("SELECT id_categoria FROM categoria ORDER BY id_categoria");
+    }
+
+    public List<Integer> obtenerIdsDetallesVenta() throws SQLException {
+        return obtenerIds("SELECT id_detalle_venta FROM detalle_venta ORDER BY id_detalle_venta");
+    }
+
+    public List<Integer> obtenerIdsDetallesCompra() throws SQLException {
+        return obtenerIds("SELECT id_detalle_compra FROM detalle_compra ORDER BY id_detalle_compra");
+    }
 }
