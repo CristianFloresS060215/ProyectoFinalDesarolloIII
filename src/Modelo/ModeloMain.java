@@ -171,6 +171,7 @@ public class ModeloMain {
     }
 
     // U - Actualizar Inventario
+
     public static void insertarMovimientoInventario(
             Connection conn,
             int idProducto,
@@ -182,6 +183,7 @@ public class ModeloMain {
         String sql = "{call sp_insert_movimiento_inventario(?, ?, ?, ?, ?)}";
 
         try (CallableStatement cs = conn.prepareCall(sql)) {
+
             cs.setInt(1, idProducto);
             cs.setString(2, tipo);
             cs.setInt(3, cantidad);
@@ -201,6 +203,7 @@ public class ModeloMain {
             cs.execute();
         }
     }
+
 
     //R - Ver (Categorias)
     public List<Object[]> obtenerCategorias() throws SQLException {
