@@ -4,8 +4,8 @@ import java.sql.*;
 
 public class ModeloLogin {
 
-    private static final String DB_URL =
-            "jdbc:postgresql://localhost:5432/hospital_db";
+    private static final String DB_URL = "jdbc:postgresql://localhost:5432/gestion_db?escapeSyntaxCallMode=callIfNoReturn";
+
 
     private static String DB_user;
     private static String DB_password;
