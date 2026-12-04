@@ -1,5 +1,6 @@
 package Modelo;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,8 +40,8 @@ public class ModeloMain {
     }
 
     // UD - Actualizar y Eliminar (cambiar usuario a inactivo) (usuarios)
-    public static void actualizarUsuario(Connection conexion, int idUsuario, String nombre, String nombreUsuario, String contrasena, String rol, boolean activo) throws SQLException {
-        try (CallableStatement cs = conexion.prepareCall(
+    public static void actualizarUsuario(Connection conn, int idUsuario, String nombre, String nombreUsuario, String contrasena, String rol, boolean activo) throws SQLException {
+        try (CallableStatement cs = conn.prepareCall(
                 "{call sp_actualizar_usuario(?, ?, ?, ?, ?, ?)}")) {
             cs.setInt(1, idUsuario);
             cs.setString(2, nombre);
@@ -53,10 +54,25 @@ public class ModeloMain {
     }
 
     // C - Crear (Categoria)
-    public static void insertarCategoria(Connection conexion, String nombre) throws SQLException {
-        CallableStatement cs = conexion.prepareCall("{call sp_insert_categoria(?)}");
+    public static void insertarCategoria(Connection conn, String nombre) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_categoria(?)}");
 
         cs.setString(1, nombre);
+        cs.execute();
+        cs.close();
+    }
+
+    // C - Agregar (Producto)
+    public static void insertarProducto(Connection conn, String nombre, BigDecimal precioVenta, BigDecimal costo, int existencia, int limiteInferior, boolean activo, int idCategoria) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_producto(?, ?, ?, ?, ?, ?, ?)}");
+        cs.setString(1, nombre);
+        cs.setBigDecimal(2, precioVenta);
+        cs.setBigDecimal(3, costo);
+        cs.setInt(4, existencia);
+        cs.setInt(5, limiteInferior);
+        cs.setBoolean(6, activo);
+        cs.setInt(7, idCategoria);
+
         cs.execute();
         cs.close();
     }
