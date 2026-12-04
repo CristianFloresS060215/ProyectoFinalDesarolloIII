@@ -70,5 +70,5 @@ public class VistaUsuarios extends JFrame{
     public void addGuardarListener(ActionListener comando) {BtnGuardar.addActionListener(comando);}
 
     //Tabla
-    public void setModeloTabla(DefaultTableModel modelo){}
+    public void setModeloTabla(DefaultTableModel modelo) {table1.setModel(modelo);}
 }

@@ -29,5 +29,5 @@ public class VistaVerVentas extends JFrame{
     public void addRegresarListener(ActionListener comando){BtnRegresar.addActionListener(comando);}
 
     //Tabla
-    public void setModeloTabla(DefaultTableModel modelo){}
+    public void setModeloTabla(DefaultTableModel modelo) {table1.setModel(modelo);}
 }
