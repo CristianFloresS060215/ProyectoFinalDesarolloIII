@@ -2,15 +2,16 @@ package Vista;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class VistaUsuarios extends JFrame{
     private JTable table1;
-    private JTextField textField1;
+    private JTextField TxtNombre;
     private JLabel LBMain;
-    private JTextField textField2;
-    private JTextField textField3;
-    private JTextField textField4;
-    private JComboBox comboBox1;
+    private JTextField TxtUsuario;
+    private JTextField TxtContrsena;
+    private JTextField TxtConfirmar;
+    private JComboBox CBXROL;
     private JButton BtnGuardar;
     private JButton BtnActualizar;
     private JLabel LBNombre;
@@ -34,4 +35,36 @@ public class VistaUsuarios extends JFrame{
     static void main() {
         VistaUsuarios VL = new VistaUsuarios();
     }
+
+    //Getters
+    public String getTxtNombre(){return TxtNombre.getText();}
+    public String getTxtUsuario(){return TxtUsuario.getText();}
+    public String getTxtContrasena(){return TxtContrsena.getText();}
+    public String getTxtConfirmar(){return TxtConfirmar.getText();}
+    public String getCBXROL(){return CBXROL.getSelectedItem().toString();}
+
+    //Setters
+    public void setTxtNombre(String nombre){TxtNombre.setText(nombre);}
+    public void setTxtUsuario(String usuario){TxtUsuario.setText(usuario);}
+    public void setTxtContrsena(String contrasena){TxtContrsena.setText(contrasena);}
+    public void setTxtConfirmar(String confirmar){TxtConfirmar.setText(confirmar);}
+    public void setCBXROL(int ROL){CBXROL.setSelectedIndex(ROL);}
+
+    //Cleaners
+    public void cleanTxtNombre(){TxtNombre.setText("");}
+    public void cleanTxtUsuario(){TxtUsuario.setText("");}
+    public void cleanTxtContrsena(){TxtContrsena.setText("");}
+    public void cleanTxtConfirmar(){TxtConfirmar.setText("");}
+    public void cleanCBXROL(){CBXROL.setSelectedIndex(0);}
+
+    //Focus
+    public void focusTxtNombre(){TxtNombre.requestFocus();}
+    public void focusTxtUsuario(){TxtUsuario.requestFocus();}
+    public void focusTxtContrsena(){TxtContrsena.requestFocus();}
+    public void focusTxtConfirmar(){TxtConfirmar.requestFocus();}
+
+    //Action Listener
+    public void addRegresarListener(ActionListener comando) {BtnRegresar.addActionListener(comando);}
+    public void addGuardarListener(ActionListener comando) {BtnGuardar.addActionListener(comando);}
+    public void addActualizarListener(ActionListener comando) {BtnActualizar.addActionListener(comando);}
 }
