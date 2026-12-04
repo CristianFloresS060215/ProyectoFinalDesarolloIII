@@ -99,4 +99,26 @@ public class ModeloMain {
         cs.execute();
         cs.close();
     }
+
+    // D - Eliminar Producto | C - Crear (Venta)
+    public static void insertarVenta(Connection conn, BigDecimal total, int idUsuario) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_venta(?, ?)}");
+
+        cs.setBigDecimal(1, total);
+        cs.setInt(2, idUsuario);
+        cs.execute();
+        cs.close();
+    }
+
+    //Detalle Venta
+    public static void insertarDetalleVenta(Connection conn, int idVenta, int idProducto, int cantidad, BigDecimal precioUnitario) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_detalle_venta(?, ?, ?, ?)}");
+
+        cs.setInt(1, idVenta);
+        cs.setInt(2, idProducto);
+        cs.setInt(3, cantidad);
+        cs.setBigDecimal(4, precioUnitario);
+        cs.execute();
+        cs.close();
+    }
 }
