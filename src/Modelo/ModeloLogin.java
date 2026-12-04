@@ -1,8 +1,6 @@
 package Modelo;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class ModeloLogin {
     private static final String DB_URL = "jdbc:postgresql://localhost:5432/hospital_db";
