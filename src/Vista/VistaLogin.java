@@ -39,7 +39,6 @@ public class VistaLogin extends JFrame{
     public String getROL(){return CBXRol.getSelectedItem().toString();}
 
     //Setter
-    public void BtnLoginAddActionListener(ActionListener comando){BtnLoginAddActionListener(comando);}
     public void setCBXRol(String ROL){CBXRol.addItem(ROL);}
 
     //Cleaners
@@ -50,4 +49,7 @@ public class VistaLogin extends JFrame{
     //Focus
     public void focusUsuario(){TxtUsuario.requestFocus();}
     public void focusContrasena(){TxtContrasena.requestFocus();}
+
+    //ActionListener
+    public void addLoginListener(ActionListener comando) {BtnLogin.addActionListener(comando);}
 }

@@ -81,6 +81,8 @@
         <properties>
           <model>
             <item value="Elija un ROL"/>
+            <item value="ADMIN"/>
+            <item value="VENDEDOR"/>
           </model>
           <toolTipText value=""/>
         </properties>

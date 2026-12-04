@@ -2,6 +2,7 @@ package Vista;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class VistaVentas extends JFrame{
     private JButton BtnLogOut;
@@ -34,4 +35,34 @@ public class VistaVentas extends JFrame{
     static void main() {
         VistaVentas VL = new VistaVentas();
     }
+
+    public void mostrarMensaje(String mensaje, String titulo, int tipo) {
+        JOptionPane.showMessageDialog(this, mensaje, titulo, tipo);
+    }
+
+    //Getters
+    public String getCBXProducto(){return CBXProducto.getSelectedItem().toString();}
+    public String getCBXCategoria(){return CBXCategoria.getSelectedItem().toString();}
+    public String getTxtCantidad(){return TxtCantidad.getText();}
+
+    //Setters
+    public void setCBXProducto(String opcion){CBXProducto.addItem(opcion);}
+    public void setLBPrecioProducto(String precio){LBPrecioProducto.setText(precio + " $");}
+    public void setLBSubProductos(String subtotal){LBSubProductos.setText(subtotal + " $");}
+
+    //Cleanes
+    public void cleanTextCantidad(){TxtCantidad.setText("");}
+    public void cleanCBXCategoria(){CBXCategoria.setSelectedIndex(0);}
+    public void cleanCBXProducto(){CBXProducto.setSelectedIndex(0);}
+    public void cleanLBPrecioProducto(){LBPrecioProducto.setText("");}
+    public void cleanLBSubProducto(){LBSubProductos.setText("");}
+
+    //Focus
+    public void focusTxtCantidad(){TxtCantidad.requestFocus();}
+
+    //Listeners
+    public void addLogOutListener(ActionListener comando) {BtnLogOut.addActionListener(comando);}
+    public void addVerDisponibilidadListener(ActionListener comando) {BtnVerDisponibilidad.addActionListener(comando);}
+    public void addAgregarProductoListener(ActionListener comando) {BtnAgregarProducto.addActionListener(comando);}
+    public void addTerminarListener(ActionListener comando) {BtnTerminar.addActionListener(comando);}
 }
