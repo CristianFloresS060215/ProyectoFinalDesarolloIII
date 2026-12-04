@@ -38,4 +38,18 @@ public class ModeloMain {
         return filas;
     }
 
+    // UD - Actualizar y Eliminar (cambiar usuario a inactivo) (usuarios)
+    public static void actualizarUsuario(Connection conexion, int idUsuario, String nombre, String nombreUsuario, String contrasena, String rol, boolean activo) throws SQLException {
+        try (CallableStatement cs = conexion.prepareCall(
+                "{call sp_actualizar_usuario(?, ?, ?, ?, ?, ?)}")) {
+            cs.setInt(1, idUsuario);
+            cs.setString(2, nombre);
+            cs.setString(3, nombreUsuario);
+            cs.setString(4, contrasena);
+            cs.setString(5, rol);
+            cs.setBoolean(6, activo);
+            cs.execute();
+        }
+    }
+
 }
