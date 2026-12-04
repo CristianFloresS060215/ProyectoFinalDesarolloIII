@@ -187,4 +187,24 @@ public class ModeloMain {
         cs.execute();
         cs.close();
     }
+
+    //R - Ver (Categorias)
+    public List<Object[]> obtenerCategorias() throws SQLException {
+        List<Object[]> filas = new ArrayList<>();
+
+        String sql = "SELECT id_categoria, nombre " + "FROM categoria ORDER BY id_categoria";
+
+        try (Connection conn = ModeloLogin.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                filas.add(new Object[]{
+                        rs.getInt("id_categoria"),
+                        rs.getString("nombre")
+                });
+            }
+        }
+        return filas;
+    }
 }
