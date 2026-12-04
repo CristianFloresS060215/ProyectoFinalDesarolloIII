@@ -225,6 +225,23 @@ public class ModeloMain {
         return filas;
     }
 
+    public int obtenerIdCategoria(String nombreCategoria) throws SQLException {
+        String sql = "SELECT id_categoria FROM categoria WHERE nombre = ?";
+
+        try (Connection conn = ModeloLogin.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, nombreCategoria);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id_categoria");
+                }
+            }
+        }
+
+        throw new SQLException("No se encontró la categoría: " + nombreCategoria);
+    }
+
     //Busqueda Ids
     private List<Integer> obtenerIds(String sql) throws SQLException {
         List<Integer> ids = new ArrayList<>();
