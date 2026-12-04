@@ -63,6 +63,7 @@ END;
 $$;
 
 
+--C (Producto)
 CREATE OR REPLACE PROCEDURE sp_insert_producto(
     p_nombre VARCHAR(100),
     p_precio_venta DECIMAL(10,2),
@@ -87,6 +88,7 @@ END;
 $$;
 
 
+--C Venta
 CREATE OR REPLACE PROCEDURE sp_insert_venta(
     p_total DECIMAL(12,2),
     p_id_usuario INT
@@ -112,7 +114,7 @@ BEGIN
 END;
 $$;
 
-
+--Detalle Venta
 CREATE OR REPLACE PROCEDURE sp_insert_detalle_venta(
     p_id_venta INT,
     p_id_producto INT,
@@ -131,7 +133,7 @@ BEGIN
 END;
 $$;
 
-
+-- detalle compra
 CREATE OR REPLACE PROCEDURE sp_insert_detalle_compra(
     p_id_compra INT,
     p_id_producto INT,
@@ -150,7 +152,7 @@ BEGIN
 END;
 $$;
 
-
+--U Inentario
 CREATE OR REPLACE PROCEDURE sp_insert_movimiento_inventario(
     p_id_producto INT,
     p_tipo VARCHAR(10),

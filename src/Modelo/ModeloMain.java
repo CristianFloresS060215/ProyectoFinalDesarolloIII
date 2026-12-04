@@ -122,31 +122,40 @@ public class ModeloMain {
         cs.close();
     }
 
-    // U - Actualizar Inventario
-    public static void insertarMovimientoInventario(
-            Connection conexion, int idProducto,
-            String tipo, int cantidad,
-            Integer idDetalleVenta,
-            Integer idDetalleCompra) throws SQLException {
+    //R - Ver (ventas)
+    public List<Object[]> obtenerTodasLasVentas() throws SQLException {
+        List<Object[]> filas = new ArrayList<>();
 
-        CallableStatement cs = conexion.prepareCall(
-                "{call sp_insert_movimiento_inventario(?, ?, ?, ?, ?)}"
-        );
+        String sql = "SELECT id_venta, fecha, total, id_usuario " + "FROM venta ORDER BY id_venta";
+
+        try (Connection conn = ModeloLogin.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                filas.add(new Object[]{
+                        rs.getInt("id_venta"),
+                        rs.getTimestamp("fecha"),
+                        rs.getBigDecimal("total"),
+                        rs.getInt("id_usuario")
+                });
+            }
+        }
+        return filas;
+    }
+
+    // U - Actualizar Inventario
+    public static void insertarMovimientoInventario(Connection conn, int idProducto, String tipo, int cantidad, Integer idDetalleVenta, Integer idDetalleCompra) throws SQLException {
+        CallableStatement cs = conn.prepareCall("{call sp_insert_movimiento_inventario(?, ?, ?, ?, ?)}");
 
         cs.setInt(1, idProducto);
         cs.setString(2, tipo);
         cs.setInt(3, cantidad);
 
         if (idDetalleVenta == null) {
-            cs.setNull(4, Types.INTEGER);
+            cs.setInt(5, idDetalleCompra);
         } else {
             cs.setInt(4, idDetalleVenta);
-        }
-
-        if (idDetalleCompra == null) {
-            cs.setNull(5, Types.INTEGER);
-        } else {
-            cs.setInt(5, idDetalleCompra);
         }
 
         cs.execute();
